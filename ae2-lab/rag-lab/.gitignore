@@ -1,0 +1,5 @@
+node_modules
+.lab
+.checkpoint-backup
+*.log
+tests/steps

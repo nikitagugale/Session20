@@ -1,0 +1,38 @@
+{"id":"c-01","type":"code","question":"How much does the UP-24 plan cost per month?","gold":["plans#up-24"],"facts":["₹799 per month"]}
+{"id":"c-02","type":"code","question":"What does error E-5012 mean?","gold":["errors#e-5012"],"facts":["did not answer in time"]}
+{"id":"c-03","type":"code","question":"Tell me about pack R-7","gold":["roaming#pack-r-7"],"facts":["7 days of roaming with 5 GB"]}
+{"id":"c-04","type":"code","question":"What do I get on LITE-10?","gold":["plans#lite-10"],"facts":["10 GB a month"]}
+{"id":"c-05","type":"code","question":"E-2207 came up when I tried to port my number, what does it mean?","gold":["errors#e-2207"],"facts":["was rejected"]}
+{"id":"c-06","type":"code","question":"How many lines does FAM-4 cover?","gold":["plans#fam-4"],"facts":["up to 4 lines"]}
+{"id":"c-07","type":"code","question":"How long is PREP-299 valid?","gold":["plans#prep-299"],"facts":["valid for 28 days"]}
+{"id":"c-08","type":"code","question":"What is error E-4031?","gold":["errors#e-4031"],"facts":["has not been activated"]}
+{"id":"s-01","type":"semantic","question":"I replaced my SIM card and now I get no signal","gold":["errors#e-4031"],"facts":["within 2 hours"]}
+{"id":"s-02","type":"semantic","question":"How do I bring my existing mobile number over from a rival provider?","gold":["policies#porting"],"facts":["unique porting code"]}
+{"id":"s-03","type":"semantic","question":"What will it cost me to quit my plan before the term ends?","gold":["policies#cancelling"],"facts":["early exit fee"]}
+{"id":"s-04","type":"semantic","question":"What happens if I fall a few days behind on paying what I owe?","gold":["billing#late-fee"],"facts":["₹100"]}
+{"id":"s-05","type":"semantic","question":"Can I get a discount for automatic payments?","gold":["billing#autopay-discount"],"facts":["₹25 off"]}
+{"id":"s-06","type":"semantic","question":"I was debited but the transaction did not go through","gold":["errors#e-5012"],"facts":["returned automatically"]}
+{"id":"s-07","type":"semantic","question":"How long do refunds take when I was overcharged?","gold":["billing#billing-refunds"],"facts":["within 7 working days"]}
+{"id":"s-08","type":"semantic","question":"Is my phone locked to your network after buying it on EMI?","gold":["policies#device-unlock"],"facts":["90 days"]}
+{"id":"s-09","type":"semantic","question":"How do I get a digital SIM without a plastic card?","gold":["policies#esim"],"facts":["QR code"]}
+{"id":"s-10","type":"semantic","question":"How much time do I have to challenge something on my bill?","gold":["billing#billing-disputes"],"facts":["within 60 days"]}
+{"id":"n-01","type":"needs-context","question":"How much data do I get on Unlimited Plus with the 24-month contract?","gold":["plans#up-24"],"facts":["unlimited data"]}
+{"id":"n-02","type":"needs-context","question":"What is the early exit fee on the 12-month Unlimited Plus plan?","gold":["plans#up-12"],"facts":["₹1,500"]}
+{"id":"n-03","type":"needs-context","question":"What perks come with the 24-month Unlimited Plus plan?","gold":["plans#up-24"],"facts":["music streaming"]}
+{"id":"n-04","type":"needs-context","question":"How much does each extra line cost on the family plan with 4 lines?","gold":["plans#fam-4"],"facts":["₹349 per month"]}
+{"id":"n-05","type":"needs-context","question":"Does the business plan include a GST invoice?","gold":["plans#biz-50"],"facts":["GST invoice"]}
+{"id":"n-06","type":"needs-context","question":"Is 5G available on the Lite 10 plan?","gold":["plans#lite-10"],"facts":["not available on this plan"]}
+{"id":"m-01","type":"multi","question":"I am going to the UK next month on the 24-month Unlimited Plus plan. Is roaming free, and for how long?","gold":["plans#up-24","roaming#roaming-up-24"],"facts":["UAE, Singapore and the UK","15 days per trip"]}
+{"id":"m-02","type":"multi","question":"I am on LITE-10 and travelling to the USA. What are my options and what do they cost?","gold":["roaming#roaming-other-plans","roaming#pack-r-7"],"facts":["buy a roaming pack","₹899"]}
+{"id":"m-03","type":"multi","question":"If I port my number and my last bill with the old operator is unpaid, what happens?","gold":["policies#porting","errors#e-2207"],"facts":["unpaid bill","wait 24 hours"]}
+{"id":"m-04","type":"multi","question":"I paid late and got a late fee. Can I dispute it, and how fast will you reply?","gold":["billing#late-fee","billing#billing-disputes"],"facts":["₹100","within 7 working days"]}
+{"id":"m-05","type":"multi","question":"I want to downgrade from UP-12 to a cheaper plan. Does the exit fee apply?","gold":["plans#up-12","billing#billing-plan-change"],"facts":["early exit fee","₹1,500"]}
+{"id":"m-06","type":"multi","question":"My payment failed with E-5012. Will I get a late fee?","gold":["errors#e-5012","billing#late-fee"],"facts":["30 minutes","₹100"]}
+{"id":"m-07","type":"multi","question":"I am travelling for 12 days to Thailand and Australia. Which pack covers both countries, and what happens if my data runs out?","gold":["roaming#pack-r-15","roaming#roaming-topup"],"facts":["Australia","top-up of 5 GB"]}
+{"id":"m-08","type":"multi","question":"Compare the 36-month and the 24-month Unlimited Plus plans: which is cheaper per month, and which includes the USA?","gold":["plans#up-36","plans#up-24"],"facts":["₹749 per month","₹799 per month"]}
+{"id":"m-09","type":"multi","question":"My UPI autopay mandate failed. Will I still get the autopay discount, and will my bill be paid on time?","gold":["errors#e-5014","billing#autopay-discount"],"facts":["autopay discount is not applied","paused"]}
+{"id":"m-10","type":"multi","question":"I lost the PUK for my SIM and now it is blocked. Can I get a replacement, and what ID do I need to bring?","gold":["errors#e-4032","policies#kyc"],"facts":["replacement SIM","Aadhaar e-KYC"]}
+{"id":"m-11","type":"multi","question":"I want to add a fifth line to my family plan. What does it cost, and how fast will it be active?","gold":["plans#fam-4","policies#add-line"],"facts":["₹349 per month","within 2 hours"]}
+{"id":"m-12","type":"multi","question":"My eSIM download failed and I got a new QR code. Can I reuse the old code, and can I keep the eSIM on two phones?","gold":["errors#e-3310","errors#e-3311"],"facts":["works only once","only one eSIM at a time"]}
+{"id":"m-13","type":"multi","question":"I disputed a roaming charge. Is there a spend cap on roaming, and will the disputed amount get a late fee?","gold":["roaming#roaming-cap","billing#billing-disputes"],"facts":["spend cap of ₹2,000","not charged a late fee"]}
+{"id":"m-14","type":"multi","question":"My number was deactivated after my prepaid SIM expired. How long do I have to get it back, and what ID do I show?","gold":["errors#e-4033","policies#kyc"],"facts":["within 15 days","Aadhaar e-KYC"]}

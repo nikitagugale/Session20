@@ -1,0 +1,27 @@
+{
+  "levels": [
+    {
+      "label": "A question to ask yourself",
+      "text": "A bot can fail in two places: it can retrieve the wrong passages, or it can write a bad answer from good ones. Which of the four Ragas scores would tell you which one it was?"
+    },
+    {
+      "label": "The approach",
+      "text": "For each golden question: `answerQuestion(question, retriever, { k })` gives you the contexts and the answer. Pass them to ragas({ question, answer, contexts, facts, gold }) from the engine: you get four numbers between 0 and 1. Average each over the questions (overall and by type), as percentages with one decimal. Report the cost, which is mostly the judge."
+    },
+    {
+      "label": "Nearly the answer",
+      "text": "Same shape as your retrieval harness: parse --retriever, --k (default 3) and --out, build the index, reset the meter, loop, then write { retriever, k, queries, overall, byType, cost, rows } with the four metric names exactly as the engine returns them: context_recall, context_precision, faithfulness, answer_relevancy. Run it for dense, hybrid and hybrid-rerank and read the table."
+    }
+  ],
+  "reveal": {
+    "referenceBrief": "Write eval/ragas.mjs. For every golden question run the whole pipeline (answerQuestion with the chosen retriever and k, default 3), then score the answer with the engine's ragas({ question, answer, contexts, facts, gold }). Report context_recall, context_precision, faithfulness and answer_relevancy as percentages with one decimal, overall and for each question type, plus the cost per question (the judge makes several model calls) and a row for each question with its answer. Write it to --out and print a table. An unknown retriever must exit non-zero.",
+    "approach": "Ragas splits a RAG system into its two halves. Context recall and context precision score the RETRIEVER: are the facts there, and are the useful passages on top? Faithfulness and answer relevancy score the GENERATOR: is every claim supported, and does the answer speak to the question? Read them together. On the golden set, better retrieval lifts recall from 76.7 to 98.3 and precision from 68.9 to 93.9, but on the questions that name a plan without its code, recall is 100 while answer relevancy stays near 56: so the next fix is the answer, not the search.",
+    "commonMistakes": [
+      "Passing the contexts in the wrong order: context precision depends on rank.",
+      "Scoring with the question's gold sections as the contexts instead of what was retrieved.",
+      "Averaging fractions in one place and percentages in another.",
+      "Not resetting the meter after the index is built, so the cost looks higher than it is.",
+      "Reading a low faithfulness as a retrieval problem. When the context is empty of the facts, the generator invents: look at context recall first."
+    ]
+  }
+}

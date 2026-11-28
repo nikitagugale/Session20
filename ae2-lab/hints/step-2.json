@@ -1,0 +1,27 @@
+{
+  "levels": [
+    {
+      "label": "A question to ask yourself",
+      "text": "Print three chunks from a plan with the starting chunker (a few lines of Node will do). Which of them can you read without knowing which plan it is about? A chunk that says \"Data: unlimited data\" is useless if it never says UP-24 or UP-12."
+    },
+    {
+      "label": "The approach",
+      "text": "The documents already know their structure: every section has a heading and a body (loadDocs gives you doc.title, section.heading and section.body). Cut on those, not on a character count. Put the document title and the section heading at the top of EVERY chunk you make from that section. Keep each chunk to a few lines, and keep the `section` field exactly as it is."
+    },
+    {
+      "label": "Nearly the answer",
+      "text": "For each doc, for each section: header = `[${doc.title} > ${section.heading}]`. Split section.body into lines, and group lines into chunks of at most about 450 characters. Each chunk is { id: unique, doc: doc.id, section: section.id, text: header + newline + the lines }. Check that every line of every body appears in some chunk of that section."
+    }
+  ],
+  "reveal": {
+    "referenceBrief": "Rewrite src/chunk.mjs so that chunkDocs(docs) cuts each section on line boundaries into chunks of at most 450 characters, and starts every chunk with a header line \"[<doc title> > <section heading>]\". Keep { id, doc, section, text } for every chunk with a unique id and section set to the section id. No line of any section body may be lost, and no chunk may mix two sections.",
+    "approach": "This is \"contextual chunking\", in its simplest form: give each chunk the context it would have lost when it was cut. A heading is cheap context and it makes both the dense and the keyword search work, because the code (UP-24) and the plan name (Unlimited Plus) are now in every chunk of the plan. More advanced versions ask a language model to write a one-sentence summary of where the chunk sits in the document and prepend that; the idea is the same.",
+    "commonMistakes": [
+      "Putting the heading in only the first chunk of a section: the later chunks are the ones that lose their context.",
+      "Cutting by characters again, with a header added: a fact can still be split across two chunks.",
+      "Changing the `section` field. It is the ruler that scores your retrieval, so it must stay the section id.",
+      "Dropping lines (blank lines are fine to drop, text is not): the \"no text is lost\" check compares line by line.",
+      "Making chunks so big that they hold the whole section: then there is nothing to rank within a section, and multi-part questions get one noisy chunk."
+    ]
+  }
+}

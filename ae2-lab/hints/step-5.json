@@ -1,0 +1,27 @@
+{
+  "levels": [
+    {
+      "label": "A question to ask yourself",
+      "text": "A reranker reads the question and ONE chunk together, so it is much slower than a vector comparison. If you ran it over all 100 chunks for every question, what would one question cost? Use `npm run retrieve -- \"...\" --retriever bm25` and look at the cost line for ideas."
+    },
+    {
+      "label": "The approach",
+      "text": "Two stages. First, cast a wide net with the cheap search: hybrid with k = pool. Then call rerank(query, candidates) from the engine (it takes { id, text } and returns { id, score }, best first) and reorder the candidates by that score. Return the best k. Make pool an option with a small default."
+    },
+    {
+      "label": "Nearly the answer",
+      "text": "candidates = hybrid(query, { k: pool, pool }); scores = new Map(rerank(query, candidates.map(c => ({ id: c.id, text: c.text }))).map(r => [r.id, r.score])); return candidates.map(c => ({ ...c, score: scores.get(c.id) })).sort((a, b) => b.score - a.score).slice(0, k). Then run the harness on hybrid-rerank and compare MRR with hybrid."
+    }
+  ],
+  "reveal": {
+    "referenceBrief": "Implement src/retrieve/rerank.mjs: search(query, { k = 5, pool = 10 }). Get `pool` candidates from the hybrid retriever, score each (query, candidate) pair with the engine reranker, and return the best k by that score, best first, each as the usual hit with the reranker score as `score`. The reranker must run once for each candidate and only for the candidates (never for the whole index), and the default pool must be small.",
+    "approach": "Retrieve wide and cheap, then rerank narrow and careful. The cross-encoder sees query and passage together, so it can tell UP-24 from UP-12 and match numbers, which an embedding cannot. It does not find new chunks, so recall cannot go up beyond what the pool holds. What moves is the RANK of the right chunk (MRR, and what lands in the top 1 to 3 that the model reads). Pool size is a cost dial: 300 pairs for 30 questions at a pool of 10 is about 150 ms and $0.001 a question. A pool of 50 would be five times that.",
+    "commonMistakes": [
+      "Reranking the whole index \"to be safe\": it is slow and expensive, and the check for it fails.",
+      "Reranking only the final k, so the reranker cannot rescue a right chunk at rank 6.",
+      "Sorting by the old score by accident, so the order does not change.",
+      "Not exposing `pool`, so the cost cannot be tuned or tested.",
+      "Expecting recall to rise a lot: the reranker reorders a pool, it does not enlarge it."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "rag-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AE2 lab: improve the retrieval of a made-up telecom support bot, with numbers. Chunking, BM25, hybrid fusion, reranking, multi-query, HyDE, Ragas scores, a regression gate and an ADR.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "ask": "node scripts/ask.mjs",
+    "retrieve": "node scripts/retrieve.mjs",
+    "compare": "node scripts/compare.mjs",
+    "golden": "node scripts/golden.mjs",
+    "help": "node scripts/help.mjs",
+    "setup": "node scripts/lab.mjs setup",
+    "start": "node scripts/lab.mjs start",
+    "progress": "node scripts/progress.mjs",
+    "hint": "node scripts/hint.mjs",
+    "step": "node scripts/lab.mjs step",
+    "checkpoint": "node scripts/lab.mjs checkpoint",
+    "doctor": "node scripts/lab.mjs doctor",
+    "live": "node scripts/live.mjs"
+  }
+}

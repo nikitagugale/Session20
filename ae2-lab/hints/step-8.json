@@ -1,0 +1,27 @@
+{
+  "levels": [
+    {
+      "label": "A question to ask yourself",
+      "text": "What should block a merge here: any drop at all, or a drop big enough that it is not noise? With 30 questions, how many points is one question worth? And what about a change that keeps quality and doubles the cost?"
+    },
+    {
+      "label": "The approach",
+      "text": "Compare candidate with baseline. Fail (exit 1) if overall recall@k fell by MORE than --max-drop (default 2.0) points, or any type fell by more than --max-drop-type (5.0), or the candidate is over --max-ms (400) or --max-usd (0.005) per question. A drop EQUAL to the limit passes. Exit 2 if it cannot compare: a missing or unreadable file, a file with no results, or different k. Name what failed. The ADR then records the choice with numbers from your results."
+    },
+    {
+      "label": "Nearly the answer",
+      "text": "Read the two JSON files (catch the errors: exit 2). Compute the overall drop and the drop for each type in baseline.byType, with one decimal. Collect problems as strings and print them with FAIL. Set process.exitCode (not process.exit right after printing, in case output is still flushing). For the ADR: Context, Decision, Alternatives considered (say which you REJECTED and why), Consequences, with at least four numbers from your results files."
+    }
+  ],
+  "reveal": {
+    "referenceBrief": "Write eval/gate.mjs. It reads --baseline and --candidate results files (from eval/run.mjs). It exits 0 when the candidate is acceptable, 1 when it is not, and 2 when it cannot compare (a file is missing, is not valid JSON or has no overall recall, or the two runs used different k). It fails when the overall recall@k fell by more than --max-drop (default 2.0 points), when any question type fell by more than --max-drop-type (default 5.0), when the cost per question is over --max-ms (default 400) or --max-usd (default 0.005). A drop equal to the limit passes. It names each thing that failed. Then write docs/ADR-retrieval.md with Context, Decision, Alternatives considered (naming what you rejected), and Consequences, quoting numbers from your results.",
+    "approach": "The gate turns \"is it better?\" into a rule written down before the argument starts. The per-type limit matters as much as the overall one, because an average can stay flat while a slice collapses (you saw it in the evals lab). The cost limits matter because quality is not the only thing that can regress: a change that keeps recall and triples latency is a regression too. On the golden set the gate passes hybrid + rerank (better, 152 ms) and fails both multi-query and HyDE on latency. The ADR is where the people who come after you find out WHY, with the numbers.",
+    "commonMistakes": [
+      "Using `>=` so that a drop equal to the limit fails.",
+      "Only checking the overall score, so a type can fall 12 points unnoticed.",
+      "Hard-coding the limits: the check passes different ones with the flags.",
+      "Exiting 1 for \"cannot compare\". A missing file is not a regression: it is exit 2.",
+      "An ADR with no rejected alternatives, or with adjectives instead of numbers."
+    ]
+  }
+}

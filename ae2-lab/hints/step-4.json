@@ -1,0 +1,27 @@
+{
+  "levels": [
+    {
+      "label": "A question to ask yourself",
+      "text": "The dense score is a cosine near 0.3, and the BM25 score is a number near 12. Can you add them? Why does it not matter if you only use each list's RANKS?"
+    },
+    {
+      "label": "The approach",
+      "text": "Reciprocal Rank Fusion: for each list, a chunk at rank r (from 1) gets 1 / (c + r). Add the scores over the lists, sort, and keep the top k. Put that in a function fuse(lists, { k, c }) that you export, and have search() fuse the top `pool` of the dense list and the top `pool` of the BM25 list. Run the harness for dense, bm25 and hybrid and compare."
+    },
+    {
+      "label": "Nearly the answer",
+      "text": "If your hybrid is not clearing the bar in the check, or not better than BM25 alone, look at the constant c and the pool. The textbook value of c is 60, and these lists are short. Try 5 and try 2, and a pool of 10 against 20. Also try a pool of 10 instead of 20. Change one thing at a time, and read the numbers with `npm run compare`."
+    }
+  ],
+  "reveal": {
+    "referenceBrief": "Implement src/retrieve/hybrid.mjs. Export fuse(lists, { k = 5, c = RRF_C }), which merges ranked lists with Reciprocal Rank Fusion (score = sum over lists of 1 / (c + rank), rank from 1), returns each chunk once, best first, with ties broken the same way every time. Export search(query, { k = 5, pool = 10 }), which fuses the top `pool` chunks of the dense retriever and the top `pool` chunks of BM25. Choose RRF_C by measuring on the golden set.",
+    "approach": "RRF is popular because it needs no tuning of score scales. But it does have one knob, c, and it matters: a big c makes ranks 1 and 5 nearly equal, so a chunk that is mid-rank in both lists beats one that is first in a single list. On a small corpus with short lists, a small c (2 to 5) keeps strong single-list hits on top. On the golden set c = 60 with a pool of 20 gives 81.7% recall@3, which is WORSE than BM25 alone (86.7%); c = 5 with a pool of 10 gives 96.7%.",
+    "commonMistakes": [
+      "Adding the raw scores of the two lists. The scales are different, and one list dominates.",
+      "Using the textbook c = 60 without measuring, and concluding \"hybrid is no better than BM25\".",
+      "Counting a chunk that is in both lists twice in the output.",
+      "Ignoring `c` and `pool` as options (hard-coding them), so a later milestone cannot tune them.",
+      "Breaking ties by insertion order, so the result changes when the lists are passed in a different order."
+    ]
+  }
+}

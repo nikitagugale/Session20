@@ -1,0 +1,27 @@
+{
+  "levels": [
+    {
+      "label": "A question to ask yourself",
+      "text": "Run `npm run retrieve -- \"What does error E-5012 mean?\" --retriever dense`. Is E-5012 first? Now think about why a model that understands meaning is bad at an exact string: what does \"E-5012\" mean to it?"
+    },
+    {
+      "label": "The approach",
+      "text": "BM25 scores a chunk for each query word: how rare the word is across all chunks (idf), times how often it is in this chunk (tf), softened for long chunks. Build the term counts once (cache them against getIndex().chunks), tokenise so that a code like E-5012 stays ONE token, and sum the scores over the distinct query words. Drop chunks that score 0."
+    },
+    {
+      "label": "Nearly the answer",
+      "text": "tokenize = text => text.toLowerCase().match(/[a-z0-9₹]+(?:-[a-z0-9]+)*/g) ?? []. idf = Math.log(1 + (N - df + 0.5) / (df + 0.5)). For each chunk: score += idf * tf * (K1 + 1) / (tf + K1 * (1 - B + B * length / averageLength)), with K1 = 1.5 and B = 0.75. Sort by score descending, keep the best k, return the same shape as dense."
+    }
+  ],
+  "reveal": {
+    "referenceBrief": "Implement src/retrieve/bm25.mjs: search(query, { k = 5 }) returns the k best chunks by BM25 (K1 1.5, B 0.75, idf = ln(1 + (N - df + 0.5) / (df + 0.5))), best first, each as { id, doc, section, text, score }. Tokenise to lower case and keep hyphenated codes such as e-5012 and up-24 as single tokens. Build the statistics once from getIndex().chunks and reuse them. A query with no matching word returns an empty list. Searching must not change the index.",
+    "approach": "Dense search finds meaning and is blurry about exact strings. BM25 is the opposite: it cares about the exact word and about how rare it is, so a code that appears in one section beats a common word that appears everywhere. They fail in opposite places, which is why milestone 4 combines them. The golden set shows it: on code questions BM25 is perfect and dense is not, and on paraphrased questions it is the other way round.",
+    "commonMistakes": [
+      "Splitting E-5012 into \"e\" and \"5012\": the code is then partly a common token, and \"UP-24\" matches \"24-month\" in other plans.",
+      "Counting how often a word appears with no idf, so \"the\" and \"plan\" decide the ranking. The rare-word check catches this.",
+      "Rebuilding the statistics on every query: it works and it is slow, and it makes the search look like it has state.",
+      "Returning chunks with a score of 0 so that an empty result never happens.",
+      "Mutating getIndex().chunks while searching."
+    ]
+  }
+}

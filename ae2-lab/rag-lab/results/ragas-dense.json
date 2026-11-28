@@ -1,0 +1,505 @@
+{
+  "retriever": "dense",
+  "k": 3,
+  "queries": 30,
+  "overall": {
+    "context_recall": 80,
+    "context_precision": 67.2,
+    "faithfulness": 93.3,
+    "answer_relevancy": 73.1,
+    "n": 30
+  },
+  "byType": {
+    "code": {
+      "context_recall": 62.5,
+      "context_precision": 41.7,
+      "faithfulness": 87.5,
+      "answer_relevancy": 67.4,
+      "n": 8
+    },
+    "semantic": {
+      "context_recall": 100,
+      "context_precision": 90,
+      "faithfulness": 100,
+      "answer_relevancy": 82.5,
+      "n": 10
+    },
+    "needs-context": {
+      "context_recall": 66.7,
+      "context_precision": 55.6,
+      "faithfulness": 83.3,
+      "answer_relevancy": 67.7,
+      "n": 6
+    },
+    "multi": {
+      "context_recall": 83.3,
+      "context_precision": 75,
+      "faithfulness": 100,
+      "answer_relevancy": 70.3,
+      "n": 6
+    }
+  },
+  "cost": {
+    "perQueryMs": 2252,
+    "perQueryUsd": 0.01002,
+    "embedCalls": 30,
+    "rerankPairs": 0,
+    "llmCalls": 150,
+    "ms": 67560,
+    "usd": 0.3006,
+    "engine": "standin",
+    "wallMs": 34
+  },
+  "rows": [
+    {
+      "id": "c-01",
+      "type": "code",
+      "question": "How much does the UP-24 plan cost per month?",
+      "answer": "Marlow Mobile plan sheet > UP-24 Unlimited Plus (24-month contract) Extra lines: each additional line beyond the first six costs ₹349 per month.",
+      "contexts": [
+        "plans#fam-6",
+        "plans#up-24",
+        "roaming#roaming-payg"
+      ],
+      "context_recall": 1,
+      "context_precision": 0.5,
+      "faithfulness": 1,
+      "answer_relevancy": 1
+    },
+    {
+      "id": "c-02",
+      "type": "code",
+      "question": "What does error E-5012 mean?",
+      "answer": "Error E-5013 means the bank declined the card payment, for example because of a wrong CVV or an expired card. Error E-4033 means the SIM has been inactive for too long and the number has been deactivated.",
+      "contexts": [
+        "errors#e-5013",
+        "errors#e-4033",
+        "errors#e-6002"
+      ],
+      "context_recall": 0,
+      "context_precision": 0,
+      "faithfulness": 1,
+      "answer_relevancy": 0.8333
+    },
+    {
+      "id": "c-03",
+      "type": "code",
+      "question": "Tell me about pack R-7",
+      "answer": "It works in every country that Pack R-7 covers, and also in Australia.",
+      "contexts": [
+        "roaming#pack-r-15",
+        "roaming#pack-r-30",
+        "roaming#pack-r-3"
+      ],
+      "context_recall": 0,
+      "context_precision": 0,
+      "faithfulness": 1,
+      "answer_relevancy": 1
+    },
+    {
+      "id": "c-04",
+      "type": "code",
+      "question": "What do I get on LITE-10?",
+      "answer": "Marlow Mobile plan sheet > LITE-10 Lite 10 The plans without a contract, LITE-10 and PREP-299, can be ended at any time without a fee.",
+      "contexts": [
+        "policies#cancelling",
+        "plans#lite-10",
+        "plans#up-36"
+      ],
+      "context_recall": 1,
+      "context_precision": 0.5,
+      "faithfulness": 1,
+      "answer_relevancy": 1
+    },
+    {
+      "id": "c-05",
+      "type": "code",
+      "question": "E-2207 came up when I tried to port my number, what does it mean?",
+      "answer": "Error E-2207 means your request to bring your number to Marlow was rejected. Marlow Mobile error codes > E-2207 Number porting rejected",
+      "contexts": [
+        "policies#porting",
+        "errors#e-2209",
+        "errors#e-2207"
+      ],
+      "context_recall": 1,
+      "context_precision": 0.3333,
+      "faithfulness": 1,
+      "answer_relevancy": 0.8333
+    },
+    {
+      "id": "c-06",
+      "type": "code",
+      "question": "How many lines does FAM-4 cover?",
+      "answer": "Marlow Mobile plan sheet > FAM-4 Family 4 The account holder can add a line to a FAM-4 plan in the app.",
+      "contexts": [
+        "plans#fam-4",
+        "policies#add-line",
+        "plans#fam-6"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.3125
+    },
+    {
+      "id": "c-07",
+      "type": "code",
+      "question": "How long is PREP-299 valid?",
+      "answer": "Marlow Mobile plan sheet > PREP-299 Prepaid 299 Roaming is switched off by default on UP-12, LITE-10, PREP-299 and FAM-4.",
+      "contexts": [
+        "plans#prep-299",
+        "roaming#roaming-other-plans",
+        "plans#up-12"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.4167
+    },
+    {
+      "id": "c-08",
+      "type": "code",
+      "question": "What is error E-4031?",
+      "answer": "This is usually sorted out within 5 working days, and there is no fee for it.",
+      "contexts": [
+        "errors#e-6002",
+        "errors#e-4033",
+        "errors#e-4032"
+      ],
+      "context_recall": 0,
+      "context_precision": 0,
+      "faithfulness": 0,
+      "answer_relevancy": 0
+    },
+    {
+      "id": "s-01",
+      "type": "semantic",
+      "question": "I replaced my SIM card and now I get no signal",
+      "answer": "Error E-4031 means the new SIM has not been activated on the network yet, so the phone shows no service. This usually clears by itself within 2 hours of a SIM swap or a new connection.",
+      "contexts": [
+        "errors#e-4031",
+        "errors#e-5013",
+        "errors#e-4032"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.75
+    },
+    {
+      "id": "s-02",
+      "type": "semantic",
+      "question": "How do I bring my existing mobile number over from a rival provider?",
+      "answer": "Marlow Mobile error codes > E-2207 Number porting rejected Marlow Mobile policies > Keeping your number when you move to Marlow",
+      "contexts": [
+        "errors#e-2207",
+        "policies#porting",
+        "errors#e-3312"
+      ],
+      "context_recall": 1,
+      "context_precision": 0.5,
+      "faithfulness": 1,
+      "answer_relevancy": 0.75
+    },
+    {
+      "id": "s-03",
+      "type": "semantic",
+      "question": "What will it cost me to quit my plan before the term ends?",
+      "answer": "Moving to a cheaper plan before your contract ends may trigger the early exit fee of your current plan. After 14 days, cancelling a contract plan early means paying the early exit fee that is listed under that plan.",
+      "contexts": [
+        "policies#cancelling",
+        "billing#billing-plan-change",
+        "plans#lite-10"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 1
+    },
+    {
+      "id": "s-04",
+      "type": "semantic",
+      "question": "What happens if I fall a few days behind on paying what I owe?",
+      "answer": "If the bill is still unpaid 30 days after the due date, your service is limited to incoming calls until you pay. If the payment did not go through, any amount taken is returned automatically within 3 working days.",
+      "contexts": [
+        "errors#e-5012",
+        "billing#late-fee",
+        "errors#e-5013"
+      ],
+      "context_recall": 1,
+      "context_precision": 0.5,
+      "faithfulness": 1,
+      "answer_relevancy": 0.625
+    },
+    {
+      "id": "s-05",
+      "type": "semantic",
+      "question": "Can I get a discount for automatic payments?",
+      "answer": "If an autopay payment fails twice in a row, the discount is paused until a payment succeeds. Until the mandate is active, your bill is not paid automatically and the autopay discount is not applied.",
+      "contexts": [
+        "billing#autopay-discount",
+        "errors#e-5014",
+        "errors#e-5012"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 1
+    },
+    {
+      "id": "s-06",
+      "type": "semantic",
+      "question": "I was debited but the transaction did not go through",
+      "answer": "If the payment did not go through, any amount taken is returned automatically within 3 working days. Do not pay again for 30 minutes, because the payment may still go through.",
+      "contexts": [
+        "errors#e-5012",
+        "errors#e-5013",
+        "billing#billing-refunds"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 1
+    },
+    {
+      "id": "s-07",
+      "type": "semantic",
+      "question": "How long do refunds take when I was overcharged?",
+      "answer": "Marlow Mobile billing guide > Refunds for overcharges When we agree that you were overcharged, we refund the money to your original payment method within 7 working days.",
+      "contexts": [
+        "billing#billing-refunds",
+        "errors#e-4032",
+        "policies#esim"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.625
+    },
+    {
+      "id": "s-08",
+      "type": "semantic",
+      "question": "Is my phone locked to your network after buying it on EMI?",
+      "answer": "A phone bought from Marlow on instalments stays locked to the Marlow network until you pay it off or until 90 days have passed. Marlow Mobile policies > Unlocking a phone bought on instalments",
+      "contexts": [
+        "policies#device-unlock",
+        "errors#e-3312",
+        "errors#e-3310"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 1
+    },
+    {
+      "id": "s-09",
+      "type": "semantic",
+      "question": "How do I get a digital SIM without a plastic card?",
+      "answer": "It lets you use a digital SIM without a plastic card. If the phone is not on the list, a plastic SIM card is the only option.",
+      "contexts": [
+        "policies#esim",
+        "errors#e-3311",
+        "errors#e-3312"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 1
+    },
+    {
+      "id": "s-10",
+      "type": "semantic",
+      "question": "How much time do I have to challenge something on my bill?",
+      "answer": "Marlow Mobile billing guide > Disputing a charge You can dispute a charge within 60 days of the bill date, in the app or by calling 198.",
+      "contexts": [
+        "billing#billing-disputes",
+        "errors#e-2207",
+        "policies#porting"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.5
+    },
+    {
+      "id": "n-01",
+      "type": "needs-context",
+      "question": "How much data do I get on Unlimited Plus with the 24-month contract?",
+      "answer": "The standard charge is ₹150 and it normally applies after 10 days.",
+      "contexts": [
+        "plans#prep-199",
+        "plans#prep-499",
+        "plans#lite-10"
+      ],
+      "context_recall": 0,
+      "context_precision": 0,
+      "faithfulness": 0,
+      "answer_relevancy": 0
+    },
+    {
+      "id": "n-02",
+      "type": "needs-context",
+      "question": "What is the early exit fee on the 12-month Unlimited Plus plan?",
+      "answer": "You can cancel any plan within 14 days of activation without paying a fee. After 14 days, cancelling a contract plan early means paying the early exit fee that is listed under that plan.",
+      "contexts": [
+        "policies#cancelling",
+        "plans#prep-199",
+        "billing#billing-plan-change"
+      ],
+      "context_recall": 0,
+      "context_precision": 0,
+      "faithfulness": 1,
+      "answer_relevancy": 0.75
+    },
+    {
+      "id": "n-03",
+      "type": "needs-context",
+      "question": "What perks come with the 24-month Unlimited Plus plan?",
+      "answer": "Marlow Mobile plan sheet > UP-24 Unlimited Plus (24-month contract)",
+      "contexts": [
+        "plans#up-24",
+        "billing#billing-plan-change",
+        "plans#prep-199"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.75
+    },
+    {
+      "id": "n-04",
+      "type": "needs-context",
+      "question": "How much does each extra line cost on the family plan with 4 lines?",
+      "answer": "The first four lines are covered by the plan price, and each additional line is charged separately. Extra lines: each additional line beyond the first six costs ₹349 per month.",
+      "contexts": [
+        "policies#add-line",
+        "plans#fam-6",
+        "plans#fam-4"
+      ],
+      "context_recall": 1,
+      "context_precision": 0.3333,
+      "faithfulness": 1,
+      "answer_relevancy": 0.9375
+    },
+    {
+      "id": "n-05",
+      "type": "needs-context",
+      "question": "Does the business plan include a GST invoice?",
+      "answer": "Marlow Mobile plan sheet > BIZ-50 Business 50",
+      "contexts": [
+        "plans#biz-50",
+        "roaming#roaming-other-plans",
+        "roaming#pack-r-3"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.625
+    },
+    {
+      "id": "n-06",
+      "type": "needs-context",
+      "question": "Is 5G available on the Lite 10 plan?",
+      "answer": "Marlow Mobile plan sheet > LITE-10 Lite 10 5G: not available on this plan.",
+      "contexts": [
+        "plans#lite-10",
+        "plans#prep-199",
+        "plans#lite-20"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 1
+    },
+    {
+      "id": "m-01",
+      "type": "multi",
+      "question": "I am going to the UK next month on the 24-month Unlimited Plus plan. Is roaming free, and for how long?",
+      "answer": "Marlow Mobile roaming rules > Roaming included with the 24-month Unlimited Plus plan Marlow Mobile plan sheet > UP-24 Unlimited Plus (24-month contract)",
+      "contexts": [
+        "plans#up-24",
+        "roaming#roaming-up-24",
+        "plans#up-12"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.5682
+    },
+    {
+      "id": "m-02",
+      "type": "multi",
+      "question": "I am on LITE-10 and travelling to the USA. What are my options and what do they cost?",
+      "answer": "Roaming is switched off by default on UP-12, LITE-10, PREP-299 and FAM-4. If you roam without a pack, data costs ₹3 per MB in the UAE and Singapore, and ₹5 per MB in the UK and the USA.",
+      "contexts": [
+        "roaming#roaming-payg",
+        "roaming#roaming-other-plans",
+        "roaming#roaming-up-24"
+      ],
+      "context_recall": 0.5,
+      "context_precision": 0.5,
+      "faithfulness": 1,
+      "answer_relevancy": 0.7143
+    },
+    {
+      "id": "m-03",
+      "type": "multi",
+      "question": "If I port my number and my last bill with the old operator is unpaid, what happens?",
+      "answer": "Keep your old SIM active until the move is done, and clear any unpaid bills with your old operator first. The usual causes are an unpaid bill with your old operator, or a contract with your old operator that has not ended.",
+      "contexts": [
+        "policies#porting",
+        "errors#e-2207",
+        "errors#e-2208"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.7813
+    },
+    {
+      "id": "m-04",
+      "type": "multi",
+      "question": "I paid late and got a late fee. Can I dispute it, and how fast will you reply?",
+      "answer": "Marlow Mobile billing guide > Late payment fee Paying the full amount, including the late fee, restores your service within 2 hours.",
+      "contexts": [
+        "billing#late-fee",
+        "billing#billing-disputes",
+        "roaming#roaming-payg"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.625
+    },
+    {
+      "id": "m-05",
+      "type": "multi",
+      "question": "I want to downgrade from UP-12 to a cheaper plan. Does the exit fee apply?",
+      "answer": "Roaming is switched off by default on UP-12, LITE-10, PREP-299 and FAM-4. You can cancel any plan within 14 days of activation without paying a fee.",
+      "contexts": [
+        "policies#cancelling",
+        "billing#autopay-discount",
+        "roaming#roaming-other-plans"
+      ],
+      "context_recall": 0.5,
+      "context_precision": 0,
+      "faithfulness": 1,
+      "answer_relevancy": 0.7813
+    },
+    {
+      "id": "m-06",
+      "type": "multi",
+      "question": "My payment failed with E-5012. Will I get a late fee?",
+      "answer": "Marlow Mobile error codes > E-5012 Payment gateway timeout Error E-5012 means the payment gateway did not answer in time.",
+      "contexts": [
+        "billing#late-fee",
+        "errors#e-5012",
+        "errors#e-5013"
+      ],
+      "context_recall": 1,
+      "context_precision": 1,
+      "faithfulness": 1,
+      "answer_relevancy": 0.75
+    }
+  ]
+}

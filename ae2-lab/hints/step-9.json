@@ -1,0 +1,26 @@
+{
+  "levels": [
+    {
+      "label": "A question to ask yourself",
+      "text": "Run the harness by type. Which slice has the fewest questions? A slice of six questions moves 16.7 points for every question that flips. What would you want to add to make it a fair ruler?"
+    },
+    {
+      "label": "The approach",
+      "text": "Write eight new compound questions (type \"multi\") that each need two sections. Use real wording a customer would use. For each, list the answer sections (ids from data/kb) and one or two facts that a complete answer needs, copied exactly from those sections. Append them to data/golden.jsonl: never change an existing question."
+    },
+    {
+      "label": "Nearly the answer",
+      "text": "Run `npm run golden` after each batch: it checks that every answer section exists and every fact is really in its section. Then run the harness for hybrid on the grown set, and the gate of the grown run against itself. Look at which of your new questions the retriever misses: those are the most interesting ones."
+    }
+  ],
+  "reveal": {
+    "referenceBrief": "Append eight new compound questions to data/golden.jsonl: type \"multi\", each with at least two gold sections that exist, and facts that appear word for word in those sections. Do not change or remove any existing question. Run npm run golden to validate, then re-run the harness for hybrid on the grown set.",
+    "approach": "A golden set is a living thing, and it should grow where it is thin. Adding questions to the weakest slice is the cheapest way to make every later decision better. The rule that never changes: you may add questions, you may fix a wrong label with a note, but you never edit the set to make a score go up.",
+    "commonMistakes": [
+      "Writing questions the knowledge base cannot answer: the answer section does not exist, or the fact is not in it. npm run golden finds these.",
+      "Short questions that are really single-section lookups.",
+      "Editing an old question's gold sections \"to fix\" a miss.",
+      "Copying a question that is already in the set."
+    ]
+  }
+}

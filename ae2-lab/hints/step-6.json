@@ -1,0 +1,27 @@
+{
+  "levels": [
+    {
+      "label": "A question to ask yourself",
+      "text": "Before you build either, write down what you expect: which question types should multi-query help, and which should HyDE help? You will check your guess against the numbers in a moment."
+    },
+    {
+      "label": "The approach",
+      "text": "Multi-query: expand(query, n) from the engine returns a few rewritten queries (it costs one model call). Run the hybrid search for each, and fuse the lists with the fuse() you wrote. HyDE: hyde(query) returns a hypothetical answer (one model call). Search with it, and with the original question, and fuse. Both go in src/retrieve/multi.mjs as searchMulti and searchHyde."
+    },
+    {
+      "label": "Nearly the answer",
+      "text": "searchMulti: fuse(expand(query, n).map(q => hybrid(q, { k: pool, pool })), { k }). searchHyde: fuse([hybrid(hyde(query), { k: pool, pool }), hybrid(query, { k: pool, pool })], { k }). Then `node eval/run.mjs --retriever multiquery --k 3` and the same for hyde, and look at the cost next to the quality."
+    }
+  ],
+  "reveal": {
+    "referenceBrief": "Implement src/retrieve/multi.mjs. searchMulti(query, { k = 5, pool = 10, n = 3 }) rewrites the question with the engine's expand(), runs the hybrid search for each rewritten query, and fuses the lists with fuse(). searchHyde(query, { k = 5, pool = 10 }) writes a hypothetical answer with the engine's hyde(), runs the hybrid search with it and with the original question, and fuses the two lists. Each must cost exactly one language-model call.",
+    "approach": "These two techniques are popular, and they are not free: each adds a language-model call, about 450 ms and $0.002 a question here. The honest way to decide is to measure them on YOUR questions. On this golden set neither beats the tuned hybrid search on recall, and HyDE improves MRR a little while costing far more than the reranker did. That is a normal result, and it is why you gate changes and write the decision down in an ADR instead of adopting techniques because they are in the news.",
+    "commonMistakes": [
+      "Calling expand or hyde more than once for a question (inside a loop, or once for each sub-query).",
+      "Searching only with the rewritten query and dropping the original (for HyDE).",
+      "Judging them on the questions they were designed for only. Look at every slice: a technique that helps one slice can hurt another.",
+      "Ignoring the cost column. A 3-point gain for 450 ms may or may not be worth it: that is a decision, and it belongs in the ADR.",
+      "Returning duplicate chunks because the lists overlap."
+    ]
+  }
+}

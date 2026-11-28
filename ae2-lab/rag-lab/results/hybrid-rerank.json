@@ -1,0 +1,501 @@
+{
+  "retriever": "hybrid-rerank",
+  "k": 3,
+  "queries": 30,
+  "overall": {
+    "recall@3": 98.3,
+    "mrr": 0.933,
+    "n": 30
+  },
+  "byType": {
+    "code": {
+      "recall@3": 100,
+      "mrr": 1,
+      "n": 8
+    },
+    "semantic": {
+      "recall@3": 100,
+      "mrr": 0.9,
+      "n": 10
+    },
+    "needs-context": {
+      "recall@3": 100,
+      "mrr": 0.917,
+      "n": 6
+    },
+    "multi": {
+      "recall@3": 91.7,
+      "mrr": 0.917,
+      "n": 6
+    }
+  },
+  "cost": {
+    "perQueryMs": 152,
+    "perQueryUsd": 0.00102,
+    "embedCalls": 30,
+    "rerankPairs": 300,
+    "llmCalls": 0,
+    "ms": 4560,
+    "usd": 0.0306,
+    "engine": "standin",
+    "wallMs": 51
+  },
+  "rows": [
+    {
+      "id": "c-01",
+      "type": "code",
+      "question": "How much does the UP-24 plan cost per month?",
+      "gold": [
+        "plans#up-24"
+      ],
+      "got": [
+        "plans#up-24",
+        "roaming#roaming-up-24",
+        "plans#fam-4"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "c-02",
+      "type": "code",
+      "question": "What does error E-5012 mean?",
+      "gold": [
+        "errors#e-5012"
+      ],
+      "got": [
+        "errors#e-5012",
+        "errors#e-2209",
+        "errors#e-3310"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "c-03",
+      "type": "code",
+      "question": "Tell me about pack R-7",
+      "gold": [
+        "roaming#pack-r-7"
+      ],
+      "got": [
+        "roaming#pack-r-7",
+        "roaming#pack-r-15",
+        "roaming#roaming-other-plans"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "c-04",
+      "type": "code",
+      "question": "What do I get on LITE-10?",
+      "gold": [
+        "plans#lite-10"
+      ],
+      "got": [
+        "plans#lite-10",
+        "policies#cancelling",
+        "roaming#roaming-other-plans"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "c-05",
+      "type": "code",
+      "question": "E-2207 came up when I tried to port my number, what does it mean?",
+      "gold": [
+        "errors#e-2207"
+      ],
+      "got": [
+        "errors#e-2207",
+        "policies#porting",
+        "errors#e-2208"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "c-06",
+      "type": "code",
+      "question": "How many lines does FAM-4 cover?",
+      "gold": [
+        "plans#fam-4"
+      ],
+      "got": [
+        "plans#fam-4",
+        "policies#add-line",
+        "roaming#roaming-other-plans"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "c-07",
+      "type": "code",
+      "question": "How long is PREP-299 valid?",
+      "gold": [
+        "plans#prep-299"
+      ],
+      "got": [
+        "plans#prep-299",
+        "policies#cancelling",
+        "roaming#roaming-other-plans"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "c-08",
+      "type": "code",
+      "question": "What is error E-4031?",
+      "gold": [
+        "errors#e-4031"
+      ],
+      "got": [
+        "errors#e-4031",
+        "errors#e-2209",
+        "errors#e-3310"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "s-01",
+      "type": "semantic",
+      "question": "I replaced my SIM card and now I get no signal",
+      "gold": [
+        "errors#e-4031"
+      ],
+      "got": [
+        "errors#e-4031",
+        "errors#e-3312",
+        "errors#e-4032"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "s-02",
+      "type": "semantic",
+      "question": "How do I bring my existing mobile number over from a rival provider?",
+      "gold": [
+        "policies#porting"
+      ],
+      "got": [
+        "errors#e-2207",
+        "policies#porting",
+        "errors#e-2208"
+      ],
+      "recall": 1,
+      "rr": 0.5
+    },
+    {
+      "id": "s-03",
+      "type": "semantic",
+      "question": "What will it cost me to quit my plan before the term ends?",
+      "gold": [
+        "policies#cancelling"
+      ],
+      "got": [
+        "billing#billing-plan-change",
+        "policies#cancelling",
+        "plans#fam-6"
+      ],
+      "recall": 1,
+      "rr": 0.5
+    },
+    {
+      "id": "s-04",
+      "type": "semantic",
+      "question": "What happens if I fall a few days behind on paying what I owe?",
+      "gold": [
+        "billing#late-fee"
+      ],
+      "got": [
+        "billing#late-fee",
+        "billing#billing-cycle",
+        "billing#billing-refunds"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "s-05",
+      "type": "semantic",
+      "question": "Can I get a discount for automatic payments?",
+      "gold": [
+        "billing#autopay-discount"
+      ],
+      "got": [
+        "billing#autopay-discount",
+        "errors#e-5014",
+        "billing#billing-refunds"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "s-06",
+      "type": "semantic",
+      "question": "I was debited but the transaction did not go through",
+      "gold": [
+        "errors#e-5012"
+      ],
+      "got": [
+        "errors#e-5012",
+        "errors#e-5013",
+        "roaming#roaming-payg"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "s-07",
+      "type": "semantic",
+      "question": "How long do refunds take when I was overcharged?",
+      "gold": [
+        "billing#billing-refunds"
+      ],
+      "got": [
+        "billing#billing-refunds",
+        "billing#billing-disputes",
+        "errors#e-4033"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "s-08",
+      "type": "semantic",
+      "question": "Is my phone locked to your network after buying it on EMI?",
+      "gold": [
+        "policies#device-unlock"
+      ],
+      "got": [
+        "policies#device-unlock",
+        "errors#e-4032",
+        "errors#e-4031"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "s-09",
+      "type": "semantic",
+      "question": "How do I get a digital SIM without a plastic card?",
+      "gold": [
+        "policies#esim"
+      ],
+      "got": [
+        "policies#esim",
+        "errors#e-3312",
+        "errors#e-4032"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "s-10",
+      "type": "semantic",
+      "question": "How much time do I have to challenge something on my bill?",
+      "gold": [
+        "billing#billing-disputes"
+      ],
+      "got": [
+        "billing#billing-disputes",
+        "billing#billing-plan-change",
+        "errors#e-5014"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "n-01",
+      "type": "needs-context",
+      "question": "How much data do I get on Unlimited Plus with the 24-month contract?",
+      "gold": [
+        "plans#up-24"
+      ],
+      "got": [
+        "plans#up-24",
+        "plans#up-12",
+        "plans#up-36"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "n-02",
+      "type": "needs-context",
+      "question": "What is the early exit fee on the 12-month Unlimited Plus plan?",
+      "gold": [
+        "plans#up-12"
+      ],
+      "got": [
+        "plans#up-12",
+        "plans#up-24",
+        "plans#up-36"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "n-03",
+      "type": "needs-context",
+      "question": "What perks come with the 24-month Unlimited Plus plan?",
+      "gold": [
+        "plans#up-24"
+      ],
+      "got": [
+        "roaming#roaming-up-24",
+        "plans#up-24",
+        "plans#up-12"
+      ],
+      "recall": 1,
+      "rr": 0.5
+    },
+    {
+      "id": "n-04",
+      "type": "needs-context",
+      "question": "How much does each extra line cost on the family plan with 4 lines?",
+      "gold": [
+        "plans#fam-4"
+      ],
+      "got": [
+        "plans#fam-4",
+        "policies#add-line",
+        "plans#fam-6"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "n-05",
+      "type": "needs-context",
+      "question": "Does the business plan include a GST invoice?",
+      "gold": [
+        "plans#biz-50"
+      ],
+      "got": [
+        "plans#biz-50",
+        "roaming#roaming-other-plans",
+        "roaming#pack-r-3"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "n-06",
+      "type": "needs-context",
+      "question": "Is 5G available on the Lite 10 plan?",
+      "gold": [
+        "plans#lite-10"
+      ],
+      "got": [
+        "plans#lite-10",
+        "plans#lite-20",
+        "plans#prep-199"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "m-01",
+      "type": "multi",
+      "question": "I am going to the UK next month on the 24-month Unlimited Plus plan. Is roaming free, and for how long?",
+      "gold": [
+        "plans#up-24",
+        "roaming#roaming-up-24"
+      ],
+      "got": [
+        "roaming#roaming-up-24",
+        "plans#up-24",
+        "plans#up-36"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "m-02",
+      "type": "multi",
+      "question": "I am on LITE-10 and travelling to the USA. What are my options and what do they cost?",
+      "gold": [
+        "roaming#roaming-other-plans",
+        "roaming#pack-r-7"
+      ],
+      "got": [
+        "policies#cancelling",
+        "roaming#roaming-other-plans",
+        "roaming#roaming-payg"
+      ],
+      "recall": 0.5,
+      "rr": 0.5
+    },
+    {
+      "id": "m-03",
+      "type": "multi",
+      "question": "If I port my number and my last bill with the old operator is unpaid, what happens?",
+      "gold": [
+        "policies#porting",
+        "errors#e-2207"
+      ],
+      "got": [
+        "errors#e-2207",
+        "policies#porting",
+        "billing#billing-disputes"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "m-04",
+      "type": "multi",
+      "question": "I paid late and got a late fee. Can I dispute it, and how fast will you reply?",
+      "gold": [
+        "billing#late-fee",
+        "billing#billing-disputes"
+      ],
+      "got": [
+        "billing#billing-disputes",
+        "billing#late-fee",
+        "policies#cancelling"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "m-05",
+      "type": "multi",
+      "question": "I want to downgrade from UP-12 to a cheaper plan. Does the exit fee apply?",
+      "gold": [
+        "plans#up-12",
+        "billing#billing-plan-change"
+      ],
+      "got": [
+        "plans#up-12",
+        "roaming#roaming-other-plans",
+        "billing#billing-plan-change"
+      ],
+      "recall": 1,
+      "rr": 1
+    },
+    {
+      "id": "m-06",
+      "type": "multi",
+      "question": "My payment failed with E-5012. Will I get a late fee?",
+      "gold": [
+        "errors#e-5012",
+        "billing#late-fee"
+      ],
+      "got": [
+        "errors#e-5012",
+        "billing#late-fee",
+        "billing#billing-disputes"
+      ],
+      "recall": 1,
+      "rr": 1
+    }
+  ]
+}

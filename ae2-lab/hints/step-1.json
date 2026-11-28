@@ -1,0 +1,27 @@
+{
+  "levels": [
+    {
+      "label": "A question to ask yourself",
+      "text": "Look at one compound question in data/golden.jsonl, for example m-01. Two sections hold its answer. If your retriever finds one of them in the top 3, did it \"find the answer\"? Decide what recall should say before you write any code."
+    },
+    {
+      "label": "The approach",
+      "text": "For each golden question: call the retriever, take the top k chunks, and read their `section` field (not their text). Recall for a question is the share of its gold sections that appear. MRR is 1 divided by the rank of the first chunk whose section is a gold section, or 0. Average both over the questions, then again for each question type."
+    },
+    {
+      "label": "Nearly the answer",
+      "text": "Read --retriever, --k and --out from process.argv. `const search = await getRetriever(name)`. Call `getIndex()` once and then `meter.reset()`, so building the index is not counted. Loop over loadGolden(), `await search(question, { k })`. Write one JSON file: retriever, k, queries, overall { \"recall@<k>\": percent with one decimal, mrr: three decimals }, byType (the same, for each type, and n, the number of questions, in each), cost { perQueryMs, perQueryUsd, ...meter.snapshot() }, rows. An unknown retriever should print the message from getRetriever and exit non-zero."
+    }
+  ],
+  "reveal": {
+    "referenceBrief": "Write eval/run.mjs for rag-lab. It takes --retriever (default dense), --k (default 5) and --out (default results/<retriever>.json). For every question in the golden set it calls the retriever and scores the top k: recall@k is the share of the question's gold sections found among the chunks' `section` values, and MRR is 1/rank of the first chunk from a gold section. Report both overall and by question type, each with n (the number of questions it covers), as percentages with one decimal for recall and three decimals for MRR, in the field names \"recall@<k>\" and \"mrr\". Build the index first and reset the engine meter afterwards, then report the cost per question (perQueryMs, perQueryUsd) and the raw meter counts. Write everything, with one row for each question, to the --out file as JSON and print a short table. An unknown retriever name must print the valid names and exit with a non-zero code.",
+    "approach": "Section ids, not chunk ids, are what you score, because a good chunker may cut a section into several chunks. A question with two gold sections is worth a fraction: found one of two is 0.5. Slicing by type is the point of the harness: the average can hide a slice that is failing, which is what milestone 3 will show. The cost block is there from the start, because every later milestone adds latency or dollars and you will want to see them next to the quality.",
+    "commonMistakes": [
+      "Counting the index build against the questions: the first run shows 3 to 4 times too many embeddings. Call getIndex() and then meter.reset().",
+      "Scoring chunk ids instead of sections, so a chunker that splits a section looks worse for no good reason.",
+      "Treating recall as hit or miss. A compound question with one of two sections found is 0.5, not 1.",
+      "Naming the field \"recall\" instead of \"recall@3\": the k belongs in the name, so results for different k never get compared by accident.",
+      "Averaging the type averages instead of the questions, so a small slice counts as much as a large one overall."
+    ]
+  }
+}
